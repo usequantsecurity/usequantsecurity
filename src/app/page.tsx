@@ -1,0 +1,139 @@
+import Link from "next/link";
+import { BRAND, CHAIN } from "@/config/brand";
+import { ASSETS } from "@/config/assets";
+import { EXAMPLE_ADDRESS, indexLive, proofLive } from "@/config/contracts";
+import { ProveConsole } from "@/components/qs/ProveConsole";
+import { IndexBoard } from "@/components/qs/IndexBoard";
+import { AddressSearch } from "@/components/qs/AddressSearch";
+import { pageMeta, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
+
+export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
+
+const PARTS = [
+  {
+    h: "A daily index of who shows a key",
+    p: `Every covered account holding ETH or one of ${ASSETS.length} official stock tokens is sorted into: key visible, no key seen, or contract. The totals and a Merkle root of every account go into QsecIndex.`,
+    href: "/index",
+    l: "Read the index",
+  },
+  {
+    h: "Any address, checked live",
+    p: "Paste an address: its nonce, code and covered balances are read from Robinhood Chain now, and its leaf in the latest snapshot is recomputed in your browser against the root on chain.",
+    href: `/address/${EXAMPLE_ADDRESS}`,
+    l: "Check an address",
+  },
+  {
+    h: "Exposure proofs the contract checks",
+    p: "QsecExposureProof rebuilds what a sender signed from the raw transaction, recovers the public key inside the EVM and records it once per address. A key that is not already public cannot be proven.",
+    href: "/prove",
+    l: "Prove one",
+  },
+  {
+    h: "Snapshots anyone can challenge",
+    p: "If a snapshot says \"no key seen\" for an address that had a proof recorded at or before the snapshot block, anyone can send that leaf and its Merkle proof to QsecIndex. The contract decides; no bond, no admin.",
+    href: "/docs#challenge",
+    l: "How challenges work",
+  },
+];
+
+export default function Home() {
+  const deployed = proofLive() && indexLive();
+  return (
+    <>
+      <div className="border-b border-line bg-coal">
+        <div className="wrap flex min-h-12 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center text-[14px]">
+          <span className={`qs-dot ${deployed ? "bg-lime" : "bg-warn"}`} />
+          {deployed ? (
+            <span>QsecExposureProof and QsecIndex are live on {CHAIN.name}.</span>
+          ) : (
+            <span className="text-mute">QsecExposureProof and QsecIndex are not deployed yet. The proof check below already runs their compiled code on a {CHAIN.name} node.</span>
+          )}
+          <Link className="ulink text-ink" href="/evidence">Evidence</Link>
+        </div>
+      </div>
+
+      <section className="relative pt-16 md:pt-24">
+        <div className="wrap grid justify-items-center text-center">
+          <p className="eyebrow rise" style={{ ["--d" as string]: "0ms" }}>Public key exposure index · {CHAIN.name}</p>
+          <h1 className="display rise mt-5 max-w-[980px]" style={{ ["--d" as string]: "120ms" }}>
+            {BRAND.slogan}
+          </h1>
+          <p className="lead rise mt-6 max-w-[720px] text-mute" style={{ ["--d" as string]: "240ms" }}>
+            {BRAND.tagline}
+          </p>
+          <div className="rise mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row" style={{ ["--d" as string]: "360ms" }}>
+            <Link className="pill pill-white min-w-[200px]" href={`/address/${EXAMPLE_ADDRESS}`} data-testid="hero-check">
+              Check an address
+            </Link>
+            <Link className="pill pill-line min-w-[200px]" href="/index">
+              Read the index
+            </Link>
+          </div>
+        </div>
+        <div className="glow-panel mt-14 pb-16 md:mt-20 md:pb-24">
+          <div className="wrap relative z-10 max-w-[1040px] rise" style={{ ["--d" as string]: "480ms" }}>
+            <ProveConsole compact />
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap mt-28 md:mt-36">
+        <p className="eyebrow" data-reveal>What runs today</p>
+        <h2 className="display mt-4 max-w-[900px]" data-reveal>
+          An address shows only a hash of its key, until it signs once.
+        </h2>
+        <p className="lead mt-6 max-w-[760px] text-mute" data-reveal>
+          After the first transaction, anyone can recover the full public key from the signature. That is normal and harmless with today&apos;s computers. A large enough quantum computer could, in theory, turn a visible key into the private key. QuantSecurity measures how much value sits behind visible keys on {CHAIN.name}; it does not predict when that becomes possible.
+        </p>
+        <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 xl:grid-cols-4" data-stagger>
+          {PARTS.map((p) => (
+            <div key={p.h} className="grid content-start gap-4" data-reveal>
+              <h3 className="h3 m-0">{p.h}</h3>
+              <p className="m-0 text-[16px] leading-relaxed text-mute">{p.p}</p>
+              <Link className="ulink w-fit text-[16px]" href={p.href}>
+                {p.l}
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap mt-28 md:mt-36">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow" data-reveal>Latest snapshot</p>
+            <h2 className="h2 mt-3" data-reveal>The index, from QsecIndex</h2>
+          </div>
+          <Link className="ulink" href="/index">Full index and history</Link>
+        </div>
+        <IndexBoard compact />
+      </section>
+
+      <section className="wrap mt-28 grid grid-cols-1 gap-10 md:mt-36 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div data-reveal>
+          <p className="eyebrow">Check an address</p>
+          <h2 className="h2 mt-3">See what the chain already shows about any account.</h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-mute">
+            Nonce, contract code or EIP-7702 delegation, ETH and stock token balances, the proof record and the account&apos;s leaf in the latest snapshot, with the Merkle path recomputed in your browser.
+          </p>
+        </div>
+        <div className="panel p-5 md:p-7" data-reveal>
+          <AddressSearch />
+        </div>
+      </section>
+
+      <section className="mt-28 md:mt-36">
+        <div className="band px-6 py-16 text-center md:py-24">
+          <h2 className="display mx-auto max-w-[880px] text-black">Recover a real public key from a real transaction, then ask the contract.</h2>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link className="pill pill-dark min-w-[200px]" href="/prove">Prove one now</Link>
+            <Link className="pill min-w-[200px] border border-black/80 text-black hover:bg-black/5" href="/docs">How it works</Link>
+          </div>
+          <p className="mx-auto mt-6 max-w-[620px] text-[13px] text-black/70">
+            Green means the math checks out. It is not a statement that any account is or is not protected.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

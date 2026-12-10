@@ -1,0 +1,116 @@
+{
+ "root": "0x969d8caadf2eef9eaf462130550b56fe31c322126f8936239761999caa23e82e",
+ "leaves": [
+  {
+   "account": "0x00000000000000000000000000000000000000a1",
+   "kind": 0,
+   "nonce": 0,
+   "balances": [
+    "1000000000000000000",
+    "0",
+    "5"
+   ],
+   "leaf": "0xe56de2ef84c33495c0078fc4844a97bf8d790388ec1fc02ace088f4daade0c38",
+   "proof": [
+    "0x8ae06272e1d914fcd3b8aa53c2641cf23728265aaf1ad853d05a0a0a28859286",
+    "0xf6f67e32a2bb33d934d67166c3c2b9ba3211e0c340c2d350949d23d136a0f621",
+    "0x6b6f34a08a1eb056ef12ff96613d77bdc90ba1cf6f6d968901365e62e4dd7726"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a2",
+   "kind": 1,
+   "nonce": 3,
+   "balances": [
+    "0",
+    "7",
+    "0"
+   ],
+   "leaf": "0x4197b5817368853e00605cb08f5e3862da27421c20c17b5eb560afb8b2122254",
+   "proof": [
+    "0x0d9e70fb88b5594048aa49fd120b1639fe63b52c1cf93dfecf8ba3230a5d9197",
+    "0x9c5c05527691b48f94f5b7cbab77dc6f02f29f9e179e3f46c33cf8dde081754b",
+    "0xc68f577b2dd1add8ff343189c0c46d179ea47090e6fb31acbe16667a8ae104ed"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a3",
+   "kind": 2,
+   "nonce": 0,
+   "balances": [
+    "1",
+    "1",
+    "1"
+   ],
+   "leaf": "0x0d9e70fb88b5594048aa49fd120b1639fe63b52c1cf93dfecf8ba3230a5d9197",
+   "proof": [
+    "0x4197b5817368853e00605cb08f5e3862da27421c20c17b5eb560afb8b2122254",
+    "0x9c5c05527691b48f94f5b7cbab77dc6f02f29f9e179e3f46c33cf8dde081754b",
+    "0xc68f577b2dd1add8ff343189c0c46d179ea47090e6fb31acbe16667a8ae104ed"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a4",
+   "kind": 3,
+   "nonce": 1,
+   "balances": [
+    "123456789",
+    "0",
+    "0"
+   ],
+   "leaf": "0x8ae06272e1d914fcd3b8aa53c2641cf23728265aaf1ad853d05a0a0a28859286",
+   "proof": [
+    "0xe56de2ef84c33495c0078fc4844a97bf8d790388ec1fc02ace088f4daade0c38",
+    "0xf6f67e32a2bb33d934d67166c3c2b9ba3211e0c340c2d350949d23d136a0f621",
+    "0x6b6f34a08a1eb056ef12ff96613d77bdc90ba1cf6f6d968901365e62e4dd7726"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a5",
+   "kind": 0,
+   "nonce": 0,
+   "balances": [
+    "0",
+    "0",
+    "1606938044258990275541962092341162602522202993782792835301376"
+   ],
+   "leaf": "0xf6f67e32a2bb33d934d67166c3c2b9ba3211e0c340c2d350949d23d136a0f621",
+   "proof": [
+    "0xa4d2b27d4f5eccc373d0b6c2c34a5c85e97da7007538ec5e3b1616bf8292dfff",
+    "0x6b6f34a08a1eb056ef12ff96613d77bdc90ba1cf6f6d968901365e62e4dd7726"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a6",
+   "kind": 1,
+   "nonce": 99,
+   "balances": [
+    "4",
+    "4",
+    "4"
+   ],
+   "leaf": "0x76eeeb646411801fd49aec00a07d914d9fcbc672452ca4031c5fb4dd3a4b7fcf",
+   "proof": [
+    "0x7a56a7708dd5073806c3583f901ad478ac5fbd6099da216519a0927515d6d1b8",
+    "0x189dae111994d49c516aa03275ec8005accf510e5e00c999c8cf6823748cda55",
+    "0xc68f577b2dd1add8ff343189c0c46d179ea47090e6fb31acbe16667a8ae104ed"
+   ]
+  },
+  {
+   "account": "0x00000000000000000000000000000000000000a7",
+   "kind": 0,
+   "nonce": 0,
+   "balances": [
+    "0",
+    "1",
+    "0"
+   ],
+   "leaf": "0x7a56a7708dd5073806c3583f901ad478ac5fbd6099da216519a0927515d6d1b8",
+   "proof": [
+    "0x76eeeb646411801fd49aec00a07d914d9fcbc672452ca4031c5fb4dd3a4b7fcf",
+    "0x189dae111994d49c516aa03275ec8005accf510e5e00c999c8cf6823748cda55",
+    "0xc68f577b2dd1add8ff343189c0c46d179ea47090e6fb31acbe16667a8ae104ed"
+   ]
+  }
+ ]
+}
