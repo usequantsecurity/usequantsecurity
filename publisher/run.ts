@@ -138,7 +138,7 @@ async function main() {
       blockTime: Number(BigInt(blk.timestamp)),
       assets,
       supplies: ["0", ...supplies.map(String)],
-      coverage: { candidates: candidates.length, sources, transferLogs: { fromBlock: state.fromBlock, toBlock: state.toBlock } },
+      coverage: { candidates: candidates.length, sources, transferLogs: { fromBlock: state.fromBlock, toBlock: state.toBlock, historyStart: state.historyStart, complete: state.complete } },
       firstOut,
       reads,
     });

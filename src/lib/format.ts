@@ -52,9 +52,33 @@ export function amount18(v: string | bigint | null | undefined, digits = 4): str
   return n.toLocaleString("en-US", { maximumFractionDigits: n >= 1000 ? 0 : n >= 1 ? 2 : digits });
 }
 
-/** USD value of an 18-decimal amount at an 8-decimal Chainlink answer, in whole cents precision. */
+/**
+ * USD value of an 18-decimal amount at an 8-decimal Chainlink answer, rounded down to whole cents.
+ * amount × answer carries 18 + 8 = 26 decimals; dividing by 10^24 leaves cents (2 decimals).
+ */
 export function usdValue(amount: string | bigint, answer8: string | bigint): number {
-  return Number((BigInt(amount) * BigInt(answer8)) / 10n ** 22n) / 100;
+  return Number((BigInt(amount) * BigInt(answer8)) / 10n ** 24n) / 100;
+}
+
+/**
+ * One asset's snapshot totals, indexed by leaf kind [no key seen, key seen by nonce, key proven, contract], split into the
+ * parts the index shows. A key proven in QsecExposureProof and a key inferred from the nonce the publisher read are kept
+ * apart, in amount and in USD.
+ */
+export function exposureParts(totals: readonly (string | bigint)[], answer8?: string | bigint | null) {
+  const [none, nonce, proven, contract] = [0, 1, 2, 3].map((i) => BigInt(totals[i] ?? 0));
+  const value = (x: bigint) => (answer8 ? usdValue(x, answer8) : null);
+  return {
+    sum: none + nonce + proven + contract,
+    none,
+    nonce,
+    proven,
+    contract,
+    visible: nonce + proven,
+    provenUsd: value(proven),
+    nonceUsd: value(nonce),
+    visibleUsd: value(nonce + proven),
+  };
 }
 
 export const usd = (v: number | null) => (v === null ? "—" : v.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: v >= 1000 ? 0 : 2 }));

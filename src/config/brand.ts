@@ -37,7 +37,7 @@ export const BRAND = {
   tagline: "QuantSecurity counts it, address by address, and anyone can prove an exposure on chain.",
   category: "Public key exposure index for Robinhood Chain",
   chainName: "Robinhood Chain",
-  description: `${NAME} is a public key exposure index for Robinhood Chain. An address only shows a hash of its public key until it signs a transaction; after that the full key can be read by anyone. ${NAME} snapshots which covered addresses holding ETH or official stock tokens have a visible key, publishes a Merkle root of every account on chain, and lets anyone prove an exposure in the QsecExposureProof contract, which recovers the key from a raw signed transaction inside the EVM. "Quant" refers to post-quantum cryptography: a large quantum computer could one day derive a private key from a visible public key. Nobody knows when; this index only measures what is visible today.`,
+  description: `${NAME} is a public key exposure index for Robinhood Chain. An address only shows a hash of its public key until it signs a transaction; after that the full key can be read by anyone. ${NAME} snapshots which covered addresses holding ETH or official stock tokens have a visible key, publishes a Merkle root of every covered account on chain, and lets anyone prove an exposure in the QsecExposureProof contract, which recovers the key from a raw signed transaction inside the EVM. "Quant" refers to post-quantum cryptography: a large quantum computer could one day derive a private key from a visible public key. Nobody knows when; this index only measures what is visible today.`,
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",

@@ -4,11 +4,12 @@ import { ASSETS } from "@/config/assets";
 import { IndexBoard } from "@/components/qs/IndexBoard";
 import { IndexHistory } from "@/components/qs/IndexHistory";
 import { pageMeta } from "@/lib/seo";
+import { PUBLISHER_TRUST } from "@/config/trust";
 
 export const metadata = pageMeta({
   path: "/index",
   title: "Exposure index | QuantSecurity",
-  description: `Daily snapshots of how much ETH and how many official stock tokens on ${CHAIN.name} sit at addresses with a visible public key, with a Merkle root of every account recorded in QsecIndex.`,
+  description: `Daily snapshots of how much ETH and how many official stock tokens on ${CHAIN.name} sit at addresses with a visible public key, with a Merkle root of every covered account recorded in QsecIndex.`,
 });
 
 export default function IndexPage() {
@@ -19,7 +20,10 @@ export default function IndexPage() {
         Value behind keys anyone can already read.
       </h1>
       <p className="lead rise mt-6 max-w-[820px] text-mute" style={{ ["--d" as string]: "200ms" }}>
-        Once a day the team publisher reads every covered account at one {CHAIN.name} block, sorts it into key visible, no key seen or contract, and records the totals with a Merkle root of all accounts in QsecIndex. Everything below is read from those records.
+        Once a day the team publisher reads every covered account at one {CHAIN.name} block, sorts it into key visible, no key seen or contract, and records the totals with a Merkle root of all covered accounts in QsecIndex. Everything below is read from those records.
+      </p>
+      <p className="rise mt-4 max-w-[820px] text-[15px] leading-relaxed text-mute" style={{ ["--d" as string]: "260ms" }} data-testid="publisher-trust">
+        {PUBLISHER_TRUST.depends} {PUBLISHER_TRUST.onChain} {PUBLISHER_TRUST.join}
       </p>
       <div className="mt-12">
         <IndexBoard />

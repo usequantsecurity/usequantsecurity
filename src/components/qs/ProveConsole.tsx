@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Hex } from "viem";
 import { CHAIN, explorerAddress, explorerBlock, explorerTx, shortAddress } from "@/config/brand";
 import { proofLive } from "@/config/contracts";
@@ -29,7 +29,7 @@ export function ProveConsole({ compact = false, initialHash = "" }: { compact?: 
   const wallet = useWallet();
   const modal = useWalletModal();
 
-  const go = useCallback(async (which: "latest" | "hash") => {
+  const go = useCallback(async (which: "latest" | "hash", given?: string) => {
     setError(null);
     setSent(null);
     setRun(null);
@@ -44,7 +44,7 @@ export function ProveConsole({ compact = false, initialHash = "" }: { compact?: 
         tx = b.tx;
         block = b.block;
       } else {
-        const h = hash.trim();
+        const h = (given ?? hash).trim();
         if (!/^0x[0-9a-fA-F]{64}$/.test(h)) throw new Error("A transaction hash is 0x followed by 64 hex characters.");
         const r = await fetch(`/api/tx/${h}`, { cache: "no-store" });
         const b = (await r.json()) as RawTx & { error?: string };
@@ -68,6 +68,19 @@ export function ProveConsole({ compact = false, initialHash = "" }: { compact?: 
       setBusy(null);
     }
   }, [hash]);
+
+  // /prove?tx=<hash> (linked from an address page) fills the field and runs the check once.
+  const started = useRef(false);
+  useEffect(() => {
+    if (compact || started.current) return;
+    const tx = new URLSearchParams(window.location.search).get("tx") ?? "";
+    if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) return;
+    started.current = true;
+    queueMicrotask(() => {
+      setHash(tx);
+      void go("hash", tx);
+    });
+  }, [compact, go]);
 
   const submit = async () => {
     if (!run) return;
@@ -156,6 +169,15 @@ export function ProveConsole({ compact = false, initialHash = "" }: { compact?: 
                     {run.answer.where === "deployed"
                       ? "Answered by the deployed QsecExposureProof."
                       : "QsecExposureProof is not deployed yet: a Robinhood Chain node ran its compiled code through eth_call with a state override. Nothing was stored."}
+                  </span>
+                  <span className="text-[12.5px] text-dim [overflow-wrap:anywhere]" data-testid="code-hash">
+                    {run.answer.where === "deployed" ? "Deployed code keccak256 " : "Code run keccak256 "}
+                    <span className="mono text-mute">{run.answer.codeHash}</span>
+                    {run.answer.where === "deployed"
+                      ? run.answer.codeMatchesBuild
+                        ? " · equals this site's build."
+                        : " · differs from this site's build."
+                      : ". Once deployed, keccak256(eth_getCode(QsecExposureProof)) must equal it."}
                   </span>
                 </span>
               ) : run.answerError ? (

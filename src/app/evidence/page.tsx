@@ -2,6 +2,7 @@ import { CHAIN, explorerAddress, explorerTx } from "@/config/brand";
 import { CONTRACTS, EVIDENCE_TXS, indexLive, proofLive } from "@/config/contracts";
 import { CHAIN_CHECK, TESTS } from "@/config/evidence";
 import bytecode from "@/lib/contracts/bytecode.json";
+import { PROOF_RUNTIME_KECCAK } from "@/lib/contracts/runtime";
 import { EvidenceLive } from "@/components/qs/EvidenceLive";
 import { pageMeta } from "@/lib/seo";
 
@@ -48,6 +49,11 @@ export default function EvidencePage() {
             )}
             <p className="m-0 text-[13px] text-dim">
               Creation code {(B[c.name].creation.length / 2 - 1).toLocaleString("en-US")} bytes, sha256 <span className="mono">{B[c.name].creationSha256}</span>. <code className="mono">npm run verify-deployment</code> compares the deployed code with the build.
+              {c.name === "QsecExposureProof" ? (
+                <>
+                  {" "}Runtime code keccak256 <span className="mono [overflow-wrap:anywhere]" data-testid="runtime-keccak">{PROOF_RUNTIME_KECCAK}</span>: the code the proof check runs, and what keccak256(eth_getCode) of the deployed contract must equal.
+                </>
+              ) : null}
             </p>
           </div>
         ))}

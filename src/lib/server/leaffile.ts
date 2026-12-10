@@ -21,7 +21,7 @@ export type LeafFile = {
   assets: { symbol: string; address: string; decimals: number; feed: string; roundId: string; answer: string; feedDecimals: number; updatedAt: number }[];
   supplies: string[];
   totals: string[];
-  coverage: { candidates: number; sources: { name: string; ok: boolean; detail: string }[]; transferLogs: { fromBlock: number; toBlock: number } | null };
+  coverage: { candidates: number; sources: { name: string; ok: boolean; detail: string }[]; transferLogs: { fromBlock: number; toBlock: number; historyStart?: number; complete?: boolean } | null };
   root: string;
   leaves: [string, number, number, string[]][];
   firstOut: Record<string, [number, string]>;

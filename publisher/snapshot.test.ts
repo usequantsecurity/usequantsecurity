@@ -64,3 +64,15 @@ test("a snapshot with no holder is refused", () => {
   i.reads = i.reads.map((r) => ({ ...r, balances: [0n, 0n] }));
   assert.throws(() => buildSnapshot(i));
 });
+
+test("the leaf file records which Transfer history was scanned and whether it is complete", () => {
+  const i = input();
+  const filling = { fromBlock: 1, toBlock: 100, historyStart: 0, complete: false };
+  const done = { fromBlock: 0, toBlock: 100, historyStart: 0, complete: true };
+  i.coverage = { ...i.coverage, transferLogs: filling };
+  const s = buildSnapshot(i);
+  const parsed = JSON.parse(new TextDecoder().decode(s.bytes)) as typeof s.file;
+  assert.deepEqual(parsed.coverage.transferLogs, { fromBlock: 1, toBlock: 100, historyStart: 0, complete: false });
+  i.coverage = { ...i.coverage, transferLogs: done };
+  assert.notEqual(buildSnapshot(i).leavesHash, s.leavesHash);
+});

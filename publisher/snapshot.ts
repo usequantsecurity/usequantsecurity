@@ -67,7 +67,12 @@ export type SnapshotFile = {
   supplies: string[];
   /** totals[i * 4 + kind], decimal strings. */
   totals: string[];
-  coverage: { candidates: number; sources: CoverageSource[]; transferLogs: { fromBlock: number; toBlock: number } | null };
+  coverage: {
+    candidates: number;
+    sources: CoverageSource[];
+    /** Blocks of the Transfer log scan behind the candidates; complete = the backwards scan reached historyStart. */
+    transferLogs: { fromBlock: number; toBlock: number; historyStart?: number; complete?: boolean } | null;
+  };
   root: Hex;
   /** [account, kind, nonce, balances[]] sorted by account. Only accounts holding a non-zero balance of a covered asset. */
   leaves: [string, number, number, string[]][];

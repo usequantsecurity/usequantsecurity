@@ -15,6 +15,11 @@ export function proxy(request: NextRequest) {
     if ((request.headers.get("host") ?? "").toLowerCase().endsWith(".vercel.app")) r.headers.set("X-Robots-Tag", "noindex");
     return r;
   }
+  // The page folder's own path is not a second public URL: /exposure answers 308 to /index (the rewrite above is internal
+  // and does not pass through here again).
+  if (request.nextUrl.pathname === "/exposure") {
+    return NextResponse.redirect(new URL(`/index${request.nextUrl.search}`, request.url), 308);
+  }
   const host = (request.headers.get("host") ?? "").toLowerCase();
   // Host fixed to the brand domain; the path is assigned, never parsed as a URL, so "//other.host" stays a path.
   const toBrand = () => {

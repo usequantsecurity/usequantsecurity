@@ -19,7 +19,7 @@ export default async function AddressPage({ params }: { params: Promise<{ a: str
       <p className="eyebrow rise">Address check · {CHAIN.name}</p>
       <h1 className="h2 rise mono mt-4 [overflow-wrap:anywhere]" style={{ ["--d" as string]: "100ms" }}>{address}</h1>
       <p className="mt-3 text-[14px] text-mute">
-        <a className="ulink" href={explorerAddress(address)} target="_blank" rel="noreferrer">Explorer</a> · <Link className="ulink" href="/prove">Prove a key with one of its transactions</Link>
+        <a className="ulink" href={explorerAddress(address)} target="_blank" rel="noreferrer">Explorer</a> · <Link className="ulink" href="/prove">Paste one of its transaction hashes on the proof page</Link>
       </p>
       <div className="mt-10">
         <AddressView address={address} />

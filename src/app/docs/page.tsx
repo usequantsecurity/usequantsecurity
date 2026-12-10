@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BRAND, CHAIN } from "@/config/brand";
 import { ASSETS } from "@/config/assets";
 import { JsonLd } from "@/components/JsonLd";
+import { PUBLISHER_TRUST, PUBLISHER_TRUST_TEXT } from "@/config/trust";
 import { faqLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -14,7 +15,7 @@ const FAQ = [
   { q: "Is a visible public key a problem today?", a: "No. Every account that has signed a transaction on an elliptic-curve chain has a visible public key, and with today's computers that key does not reveal the private key. The concern is a future large quantum computer running Shor's algorithm. Nobody knows when or whether one will exist; QuantSecurity measures exposure, it does not predict a date." },
   { q: "What does post-quantum mean here?", a: "Post-quantum cryptography is the family of signature and key schemes designed to resist quantum computers, such as the ML-DSA standard published by NIST as FIPS 204. Robinhood Chain accounts today use secp256k1 ECDSA. The \"Quant\" in QuantSecurity refers to this, not to trading." },
   { q: "Does \"no key seen\" mean an address is protected?", a: "No. It means no transaction from that address on Robinhood Chain. The same key may have signed on another chain, signed an off-chain message such as a permit, or be held somewhere unsafe. Green in this site means the math checks out, never that funds are protected." },
-  { q: "Who runs the index?", a: `The team publisher, a server key the ${BRAND.name} team runs once a day. Anyone can run the same open source publisher and post their own snapshot stream to QsecIndex; the site lists other streams separately.` },
+  { q: "Who runs the index?", a: `The team publisher, a server key the ${BRAND.name} team runs once a day. ${PUBLISHER_TRUST_TEXT}` },
   { q: "Can the team change a published snapshot?", a: "No. QsecIndex has no owner and no edit or delete function. A new snapshot is a new record; old ones stay as they were." },
   { q: "What does it cost to use?", a: "Reading the index, checking an address and running the proof check are free. Recording a proof or a challenge costs only the gas of that transaction. Neither contract takes a fee." },
 ];
@@ -75,6 +76,7 @@ export default function DocsPage() {
           <section className="grid gap-4">
             <H id="publisher">Run a publisher</H>
             <p className="m-0">The publisher is open source (publisher/ in the repository). It needs a key file with a little ETH for gas and runs once a day. Its stream is yours: QsecIndex records it under your address and this site lists it apart from the team&apos;s. Running cost is the gas of one publishSnapshot per day plus the RPC reads.</p>
+            <p className="m-0" data-testid="publisher-trust">{PUBLISHER_TRUST.depends} {PUBLISHER_TRUST.onChain}</p>
           </section>
           <section className="grid gap-4">
             <H id="limits">Limits</H>

@@ -4,6 +4,7 @@ import { ASSETS, BEACON, PROXY_CODEHASH } from "@/config/assets";
 import { CHAIN_CHECK, TESTS } from "@/config/evidence";
 import bytecode from "@/lib/contracts/bytecode.json";
 import { ok } from "@/lib/server/respond";
+import { PROOF_RUNTIME_KECCAK } from "@/lib/contracts/runtime";
 
 export const dynamic = "force-static";
 
@@ -15,7 +16,7 @@ export function GET() {
       project: BRAND.name,
       chain: { name: CHAIN.name, id: CHAIN.id, explorer: CHAIN.explorer },
       contracts: {
-        QsecExposureProof: { address: proofLive() ? CONTRACTS.proof : null, status: proofLive() ? "deployed" : "not deployed yet", creationSha256: b.QsecExposureProof.creationSha256, deployTx: CONTRACTS.proofTx || null },
+        QsecExposureProof: { address: proofLive() ? CONTRACTS.proof : null, status: proofLive() ? "deployed" : "not deployed yet", creationSha256: b.QsecExposureProof.creationSha256, runtimeKeccak256: PROOF_RUNTIME_KECCAK, deployTx: CONTRACTS.proofTx || null },
         QsecIndex: { address: indexLive() ? CONTRACTS.index : null, status: indexLive() ? "deployed" : "not deployed yet", creationSha256: b.QsecIndex.creationSha256, deployTx: CONTRACTS.indexTx || null },
         admin: "none: no owner, pause, upgrade, fee or balance",
       },

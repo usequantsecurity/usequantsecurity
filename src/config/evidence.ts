@@ -5,7 +5,7 @@
 export const TESTS = {
   date: "2026-12-10",
   forge: { total: 35, fork: 4, suites: ["QsecExposureProof (19)", "QsecIndex (8)", "QsecInvariant (3 invariants)", "QsecFork (4, Robinhood Chain fork)", "QsecCodeProbe (1)"] },
-  npm: { total: 37, files: ["txcodec", "merkle", "publisher snapshot", "relay"] as string[] },
+  npm: { total: 42, files: ["txcodec", "merkle", "publisher snapshot", "relay", "USD values"] as string[] },
   e2e: {
     total: 8,
     note: "Contracts deployed on a local fork of Robinhood Chain, the open publisher posted a real snapshot, the site read it, a proof was recorded from the wallet dialog, and a team test snapshot was challenged and counted. verify-deployment passed on that deployment and failed with the addresses swapped.",

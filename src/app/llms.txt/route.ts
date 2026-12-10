@@ -1,6 +1,7 @@
 import { BRAND, CHAIN } from "@/config/brand";
 import { ASSETS } from "@/config/assets";
 import { CONTRACTS, indexLive, proofLive } from "@/config/contracts";
+import { PUBLISHER_TRUST_TEXT } from "@/config/trust";
 
 export const dynamic = "force-static";
 
@@ -17,6 +18,9 @@ Chain: ${CHAIN.name}, chain id ${CHAIN.id}.
 - QsecExposureProof: ${c(proofLive(), CONTRACTS.proof)}. submitProof(rawTx, pubKey) records a public key recovered from a raw signed transaction (legacy, 0x01, 0x02, 0x04) once per address; checkProof is the view version.
 - QsecIndex: ${c(indexLive(), CONTRACTS.index)}. publishSnapshot records a Merkle root of every covered account, the leaf file hash and totals per asset and class; challenge records a leaf that says "no key seen" for an account proven at or before the snapshot block.
 - No owner, admin, fee or balance in either contract.
+
+## Who publishes
+Snapshots come from the team's publisher, a server key run once a day. ${PUBLISHER_TRUST_TEXT}
 
 ## Coverage
 ETH and ${ASSETS.length} official stock tokens: ${ASSETS.map((a) => a.symbol).join(", ")}. Classes: key seen (nonce > 0), key proven, no key seen, contract. ETH coverage is not measurable.

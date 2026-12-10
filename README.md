@@ -21,6 +21,12 @@ This repository is the working code behind https://usequantsecurity.xyz.
 - **What is not deployed yet.** `QsecExposureProof` and `QsecIndex` are not deployed, so there is no snapshot and no proof
   on chain yet. Until then the one-click check runs the compiled contract code through an `eth_call` state override and
   says so; every page shows "not deployed yet" instead of numbers.
+- **What you have to trust.** While every snapshot comes from the team's publisher, the numbers depend on the team: the
+  publisher decides which accounts are found and what each leaf says. On chain, only a "no key seen" leaf contradicted by a
+  proof recorded at or before the snapshot block can be challenged. A wrong balance or a missed account can only be found by
+  rebuilding the snapshot from the leaf file or an archive node. Anyone can run the open source publisher (`publisher/`)
+  with their own key and a little ETH for gas and post a second stream to `QsecIndex`; the site lists it apart from the
+  team's.
 - **What reads live data.** The official Robinhood Chain RPC (through the site's own relay) for every read; nothing else.
 - **What is planned and not built.** Proofs from transactions on Ethereum and Arbitrum, address notifications, an index of
   third-party tokens and a paid API. They are listed on `/roadmap` as planned.
@@ -69,7 +75,7 @@ QSEC_FORK_URL=<robinhood chain rpc> forge test --fork-url <robinhood chain rpc> 
 Checked on 10 and 11 December 2026 with Node 25.8.2 and forge 1.5.1:
 
 - `npm run typecheck` and `npm run lint`: clean.
-- `npm test`: 37 passed, 0 failed (transaction decoding and key recovery vectors, Merkle tree, publisher snapshot, RPC relay).
+- `npm test`: 42 passed, 0 failed (transaction decoding and key recovery vectors, Merkle tree, publisher snapshot, RPC relay, USD values).
 - `forge test`: 31 passed, 0 failed without a fork (QsecExposureProof 19, QsecIndex 8, invariants 3, QsecCodeProbe 1).
   The 4 fork tests passed against Robinhood Chain on 10 December 2026, replaying real legacy, EIP-1559 and EIP-7702 transactions.
 - `npm run build`: 28 routes.

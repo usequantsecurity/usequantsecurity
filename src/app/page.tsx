@@ -6,35 +6,40 @@ import { ProveConsole } from "@/components/qs/ProveConsole";
 import { IndexBoard } from "@/components/qs/IndexBoard";
 import { AddressSearch } from "@/components/qs/AddressSearch";
 import { pageMeta, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
+import { PUBLISHER_TRUST, partStatus } from "@/config/trust";
 
 export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
 
 const PARTS = [
   {
     h: "A daily index of who shows a key",
-    p: `Every covered account holding ETH or one of ${ASSETS.length} official stock tokens is sorted into: key visible, no key seen, or contract. The totals and a Merkle root of every account go into QsecIndex.`,
+    p: `Every covered account holding ETH or one of ${ASSETS.length} official stock tokens is sorted into: key visible, no key seen, or contract. The totals and a Merkle root of every covered account go into QsecIndex.`,
     href: "/index",
     l: "Read the index",
+    part: "index",
   },
   {
     h: "Any address, checked live",
     p: "Paste an address: its nonce, code and covered balances are read from Robinhood Chain now, and its leaf in the latest snapshot is recomputed in your browser against the root on chain.",
     href: `/address/${EXAMPLE_ADDRESS}`,
     l: "Check an address",
+    part: "check",
   },
   {
     h: "Exposure proofs the contract checks",
     p: "QsecExposureProof rebuilds what a sender signed from the raw transaction, recovers the public key inside the EVM and records it once per address. A key that is not already public cannot be proven.",
     href: "/prove",
     l: "Prove one",
+    part: "proof",
   },
   {
     h: "Snapshots anyone can challenge",
     p: "If a snapshot says \"no key seen\" for an address that had a proof recorded at or before the snapshot block, anyone can send that leaf and its Merkle proof to QsecIndex. The contract decides; no bond, no admin.",
     href: "/docs#challenge",
     l: "How challenges work",
+    part: "challenge",
   },
-];
+] as const;
 
 export default function Home() {
   const deployed = proofLive() && indexLive();
@@ -78,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="wrap mt-28 md:mt-36">
-        <p className="eyebrow" data-reveal>What runs today</p>
+        <p className="eyebrow" data-reveal>{deployed ? "What runs today" : "What it does · contracts not deployed yet"}</p>
         <h2 className="display mt-4 max-w-[900px]" data-reveal>
           An address shows only a hash of its key, until it signs once.
         </h2>
@@ -86,15 +91,19 @@ export default function Home() {
           After the first transaction, anyone can recover the full public key from the signature. That is normal and harmless with today&apos;s computers. A large enough quantum computer could, in theory, turn a visible key into the private key. QuantSecurity measures how much value sits behind visible keys on {CHAIN.name}; it does not predict when that becomes possible.
         </p>
         <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 xl:grid-cols-4" data-stagger>
-          {PARTS.map((p) => (
+          {PARTS.map((p) => {
+            const st = partStatus(p.part);
+            return (
             <div key={p.h} className="grid content-start gap-4" data-reveal>
+              <span className={`chip w-fit ${st.live ? "chip-lime" : "chip-warn"}`} data-testid={`status-${p.part}`}>{st.label}</span>
               <h3 className="h3 m-0">{p.h}</h3>
               <p className="m-0 text-[16px] leading-relaxed text-mute">{p.p}</p>
               <Link className="ulink w-fit text-[16px]" href={p.href}>
                 {p.l}
               </Link>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -106,6 +115,9 @@ export default function Home() {
           </div>
           <Link className="ulink" href="/index">Full index and history</Link>
         </div>
+        <p className="mb-8 max-w-[860px] text-[14px] leading-relaxed text-mute" data-reveal data-testid="publisher-trust">
+          {PUBLISHER_TRUST.depends} {PUBLISHER_TRUST.onChain} {PUBLISHER_TRUST.join}
+        </p>
         <IndexBoard compact />
       </section>
 

@@ -239,7 +239,9 @@ function SnapshotCard({ address, idx, live }: { address: string; idx: IndexSumma
           ) : null}
           {leaf.firstOut ? (
             <p className="m-0 text-[13px] text-mute">
-              Earliest outgoing stock token transfer the publisher saw: <a className="ulink" href={explorerTx(leaf.firstOut[1])} target="_blank" rel="noreferrer">block {leaf.firstOut[0].toLocaleString("en-US")}</a>. This is a lead from RPC log data, not a proof: a transfer can also be sent by an approved spender.
+              Earliest outgoing stock token transfer the publisher saw: <a className="ulink" href={explorerTx(leaf.firstOut[1])} target="_blank" rel="noreferrer">block {leaf.firstOut[0].toLocaleString("en-US")}</a>. This is a lead from RPC log data, not a proof: a transfer can also be sent by an approved spender.{" "}
+              <Link className="ulink" href={`/prove?tx=${leaf.firstOut[1]}`} data-testid="prove-lead">Check that transaction on the proof page</Link>{" "}
+              (if an approved spender sent it, the key recovered there is the spender&apos;s: compare the sender shown there with this address).
             </p>
           ) : null}
           {challenge ? (
