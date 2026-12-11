@@ -47,7 +47,7 @@ export const BRAND = {
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   /** Public source repository. Empty until the owner creates it: every repository link stays hidden. */
-  github: "",
+  github: "https://github.com/usequantsecurity/usequantsecurity", // public repository (MIT), named by the owner 11 Dec 2026
   ca: CA,
 } as const;
 
