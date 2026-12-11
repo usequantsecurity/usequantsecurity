@@ -1,5 +1,6 @@
 import { BRAND, CHAIN, TOKEN, buyUrl, chartUrl, explorerToken } from "@/config/brand";
 import { CaPill } from "@/components/site/CaPill";
+import { TILE_V } from "@/components/site/Mark";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -18,7 +19,11 @@ export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
   return (
     <div className="wrap pt-14 md:pt-20">
-      <p className="eyebrow rise">Token</p>
+      <div className="rise flex items-center gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size brand tile */}
+        <img src={`/brand/mark-tile.webp?v=${TILE_V}`} alt={`${BRAND.symbol} logo`} width={56} height={56} className="rounded-2xl border border-line" />
+        <p className="eyebrow">Token</p>
+      </div>
       <h1 className="display rise mt-4 max-w-[900px]">{BRAND.symbol}, the {BRAND.name} token.</h1>
       <p className="lead rise mt-6 max-w-[760px] text-mute">
         {live ? `Live on ${CHAIN.name}.` : "Not launched yet. The address below is the only one that will be used; until it is filled in, any token claiming to be QSEC is not ours."} The index, address checks, proof checks, proof submissions and challenges are free and will stay free. Nothing on this site needs the token.

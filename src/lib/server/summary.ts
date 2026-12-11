@@ -126,5 +126,7 @@ export async function health() {
     lateAfterSec: LATE_AFTER_SEC,
     snapshots: v.snapshots.length,
     exposures: v.exposures.filter((e) => e.first).length,
+    // Build commit: Vercel sets VERCEL_GIT_COMMIT_SHA, the Docker image (Coolify) inlines SOURCE_COMMIT as NEXT_PUBLIC_COMMIT.
+    commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.SOURCE_COMMIT || process.env.NEXT_PUBLIC_COMMIT || null,
   };
 }

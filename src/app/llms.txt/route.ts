@@ -12,7 +12,7 @@ export function GET() {
 > ${BRAND.description}
 
 Ticker: ${BRAND.symbol} (token features are a Concept; nothing on the site needs the token). Contract address: ${BRAND.ca}.
-Chain: ${CHAIN.name}, chain id ${CHAIN.id}.
+Chain: ${CHAIN.name}, chain id ${CHAIN.id}.${BRAND.hasX ? `\nX: ${BRAND.x}` : ""}
 
 ## Contracts
 - QsecExposureProof: ${c(proofLive(), CONTRACTS.proof)}. submitProof(rawTx, pubKey) records a public key recovered from a raw signed transaction (legacy, 0x01, 0x02, 0x04) once per address; checkProof is the view version.

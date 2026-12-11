@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
-export const OG_V = "535e4f70";
+export const OG_V = "9dcfe236";
 export const OG_ALT = `${BRAND.name}: which keys on Robinhood Chain can anyone already see? A public key exposure index with proofs checked by a contract.`;
 
 export const HOME_TITLE = `${BRAND.name} | Public key exposure index for Robinhood Chain`;

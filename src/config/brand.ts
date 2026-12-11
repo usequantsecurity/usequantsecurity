@@ -6,11 +6,13 @@
 const CA: string = "TBA";
 
 /**
- * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
- * out of search with noindex) instead of redirecting to a domain that does not serve the site.
+ * True once the domain serves this site. While false, a production *.vercel.app host is served as is (kept out of search
+ * with noindex) instead of redirecting to a domain that does not serve the site.
  * 10 Dec 2026: usequantsecurity.xyz was bought by the owner; DNS still answered NXDOMAIN, so false.
+ * 11 Dec 2026: usequantsecurity.xyz serves this site from self-hosting (Coolify behind Cloudflare); /api/health answered 200
+ * and the home page title is this project's, so true. www redirects to the apex in src/proxy.ts either way.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
@@ -20,8 +22,11 @@ const SLUG = "quantsecurity";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "QSEC";
 const DOMAIN = "usequantsecurity.xyz";
-/** X account of the project. Empty until the owner names one: hides every X link, twitter:site and JSON-LD sameAs. */
-const X_HANDLE: string = "";
+/**
+ * X account of the project (without @). Empty would hide every X link, twitter:site and JSON-LD sameAs.
+ * 11 Dec 2026: the owner named https://x.com/quantsecurity_ (with the trailing underscore).
+ */
+const X_HANDLE: string = "quantsecurity_";
 
 export const BRAND = {
   name: NAME,

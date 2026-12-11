@@ -2,10 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { BRAND, DOMAIN_LIVE } from "@/config/brand";
 
 /*
- * Keeps *.vercel.app from competing with the real domain in search results:
- * the production deployment's vercel.app host redirects to the domain, and
- * preview deployments are marked noindex. Until DOMAIN_LIVE is true the production vercel.app host is
- * served as is (also noindex), because the domain does not resolve yet.
+ * One public host: www.<domain> answers 308 to the apex (self-hosted on Coolify behind Cloudflare, the Host header is the
+ * domain the visitor typed). If the site is ever built on Vercel too, a production *.vercel.app host redirects to the
+ * domain once DOMAIN_LIVE is true and preview hosts are marked noindex.
  */
 export function proxy(request: NextRequest) {
   // "/index" is the public URL of the exposure index; Next.js treats a page folder named "index" as "/", so the page lives
