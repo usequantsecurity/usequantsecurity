@@ -6,7 +6,7 @@ export const OG_V = "9dcfe236";
 export const OG_ALT = `${BRAND.name}: which keys on Robinhood Chain can anyone already see? A public key exposure index with proofs checked by a contract.`;
 
 export const HOME_TITLE = `${BRAND.name} | Public key exposure index for Robinhood Chain`;
-export const HOME_DESCRIPTION = `How much ETH and how many stock tokens on Robinhood Chain sit at addresses whose public key is already visible. Daily Merkle snapshots on chain, any address checkable in the browser, and exposure proofs recovered from a raw signed transaction by the QsecExposureProof contract.`;
+export const HOME_DESCRIPTION = `How much ETH and how many stock tokens on Robinhood Chain sit at addresses whose public key is already visible. Any address checkable in the browser, exposure proofs recovered from a raw signed transaction by the live QsecExposureProof contract, and daily Merkle snapshots in QsecIndex once the publisher starts.`;
 
 export function pageMeta({ path, title, description, noindex = false }: { path: string; title: string; description: string; noindex?: boolean }): Metadata {
   const url = `${BRAND.url}${path === "/" ? "" : path}`;
