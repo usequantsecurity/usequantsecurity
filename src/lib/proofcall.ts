@@ -7,7 +7,7 @@ import { PROOF_RUNTIME, PROOF_RUNTIME_KECCAK } from "@/lib/contracts/runtime";
 /*
  * Asks QsecExposureProof.checkProof (a view that never reverts on a valid encoding) through eth_call. Before the contract is
  * deployed, the same compiled runtime is placed at a fixed address with an eth_call state override, so the answer comes from
- * the exact code /deploy would deploy, executed by a Robinhood Chain node; nothing is stored either way.
+ * the exact code in this build, executed by a Robinhood Chain node; nothing is stored either way.
  */
 
 export const STATUS_TEXT = [

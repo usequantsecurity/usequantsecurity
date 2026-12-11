@@ -1,18 +1,18 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * Deployed addresses on Robinhood Chain 4663. With these empty every page says "not deployed yet"; this is the one place
- * the addresses live. Fill after the owner deploys from the local /deploy page.
+ * Deployed addresses on Robinhood Chain 4663 (deployed by the owner on 11 Dec 2026). This is the one place the addresses
+ * live; every page reads them from here.
  */
 const DEPLOYED = {
   /** QsecExposureProof on Robinhood Chain 4663. */
-  proof: "" as string,
+  proof: "0xc0cab95842100b2459b3ab652b7572796403b149" as string,
   /** QsecIndex on Robinhood Chain 4663 (constructor argument: the QsecExposureProof address). */
-  index: "" as string,
+  index: "0x28ec110298a3268709a4fca0b726c0084884ae06" as string,
   /** Block of the first of the two deployments: log scans start here. */
-  deployBlock: 0,
-  proofTx: "",
-  indexTx: "",
+  deployBlock: 135623344,
+  proofTx: "0xc12db8e6edb16a88983a30e1720fd504691a9546919fc513565fe3073bdbb6d8",
+  indexTx: "0x690af833475e7f1875fe1fe71ee9c1e446f9772c75d2c0f0d8ee7aa57ca92600",
 };
 
 /*

@@ -1,7 +1,7 @@
 import { partStatus } from "@/config/trust";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | QuantSecurity", description: "What runs today, what is built but not deployed yet, and what is planned. Planned items are not built." });
+export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | QuantSecurity", description: "What runs today, what is deployed but not running yet, and what is planned. Planned items are not built." });
 
 // Each line's status follows the deploy flags in src/config/contracts.ts.
 const NOW = [

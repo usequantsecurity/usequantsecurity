@@ -18,9 +18,11 @@ This repository is the working code behind https://usequantsecurity.xyz.
   blocks, recovers the sender's public key in the browser and asks the `QsecExposureProof` code the same question through
   `eth_call`. The publisher that builds snapshots runs end to end against Robinhood Chain (a dry run on 10 Dec 2026 read
   2,816 candidate accounts at one block).
-- **What is not deployed yet.** `QsecExposureProof` and `QsecIndex` are not deployed, so there is no snapshot and no proof
-  on chain yet. Until then the one-click check runs the compiled contract code through an `eth_call` state override and
-  says so; every page shows "not deployed yet" instead of numbers.
+- **What is deployed, and what is still empty.** `QsecExposureProof` and `QsecIndex` are deployed on Robinhood Chain
+  (11 Dec 2026, block 135,623,344) and their source is verified on Blockscout. No snapshot has been published and no proof
+  has been recorded yet: the team publisher is not configured, so the index pages say so instead of showing numbers. The
+  one-click check asks the deployed `QsecExposureProof` through `eth_call`; nothing is stored unless someone submits a
+  proof from their own wallet.
 - **What you have to trust.** While every snapshot comes from the team's publisher, the numbers depend on the team: the
   publisher decides which accounts are found and what each leaf says. On chain, only a "no key seen" leaf contradicted by a
   proof recorded at or before the snapshot block can be challenged. A wrong balance or a missed account can only be found by
@@ -37,7 +39,7 @@ This repository is the working code behind https://usequantsecurity.xyz.
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/index`, `/address/[a]`, `/prove`, `/snapshots/[id]`, `/evidence`, `/docs`, `/roadmap`, `/token`, localhost-only `/deploy`) and API routes (`/api/rpc`, `/api/index`, `/api/health`, `/api/proof`, `/api/address/[a]`, `/api/latest-tx`, `/api/tx/[hash]`, `/api/snapshot/[id]/leaf`). |
+| `src/app/` | Pages (`/`, `/index`, `/address/[a]`, `/prove`, `/snapshots/[id]`, `/evidence`, `/docs`, `/roadmap`, `/token`) and API routes (`/api/rpc`, `/api/index`, `/api/health`, `/api/proof`, `/api/address/[a]`, `/api/latest-tx`, `/api/tx/[hash]`, `/api/snapshot/[id]/leaf`). |
 | `src/components/` | Interface components (`qs/` for the index, address check, proof console; `wallet/` for the wallet dialog). |
 | `src/config/` | `brand.ts` (name, ticker, token address, links), `contracts.ts` (deployed addresses, team publisher), `assets.ts` (the 10 stock tokens and their Chainlink feeds). |
 | `src/lib/` | Transaction decoding and key recovery (`txcodec.ts`), the Merkle tree (`merkle.ts`), the RPC relay rules, server reads and the logic the tests cover. |
@@ -78,14 +80,16 @@ Checked on 10 and 11 December 2026 with Node 25.8.2 and forge 1.5.1:
 - `npm test`: 42 passed, 0 failed (transaction decoding and key recovery vectors, Merkle tree, publisher snapshot, RPC relay, USD values).
 - `forge test`: 31 passed, 0 failed without a fork (QsecExposureProof 19, QsecIndex 8, invariants 3, QsecCodeProbe 1).
   The 4 fork tests passed against Robinhood Chain on 10 December 2026, replaying real legacy, EIP-1559 and EIP-7702 transactions.
-- `npm run build`: 28 routes.
+- `npm run build`: 27 routes.
 - An end-to-end run on a local fork (chain id 4663, anvil + Playwright, kept with the internal notes): 8 of 8 browser checks passed; `verify-deployment` passed on that
   deployment and failed when the two addresses were swapped. Gas measured there: QsecExposureProof deployment 1,362,489,
   QsecIndex deployment 1,067,333, one submitProof 216,400, one publishSnapshot with 11 assets 278,268.
 - Publisher dry run on Robinhood Chain at block 134,852,179: 2,816 candidates, 2,436 accounts in the tree, leaf file 496 KB.
-  Nothing was published, because the contracts are not deployed on Robinhood Chain yet.
+  Nothing was published (dry run, before the contracts were deployed).
+- `npm run verify-deployment` against the Robinhood Chain deployment on 11 December 2026: 7 checks OK, 0 failed (the
+  `Exposed` event check was skipped because no proof has been recorded yet). Both contracts verified on Blockscout.
 
-Not run: a deployment on Robinhood Chain itself, the Blockscout holder lists (no key), WalletConnect (no project id).
+Not run: a snapshot or a recorded proof on Robinhood Chain, the Blockscout holder lists (no key), WalletConnect (no project id).
 
 ## Look at the site
 
@@ -95,7 +99,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:4960. With no configuration everything that exists works: the index pages say "not deployed yet",
+Open http://localhost:4960. With no configuration everything that exists works: the index pages say what is missing (no publisher, no snapshot yet),
 the address check and the proof check read Robinhood Chain through the built-in relay. `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`
 (32 hex characters) turns on WalletConnect in the wallet dialog; without it the dialog says "Not configured on this site yet".
 
@@ -103,8 +107,11 @@ the address check and the proof check read Robinhood Chain through the built-in 
 
 | Contract | Address | Explorer |
 |---|---|---|
-| `QsecExposureProof` | not deployed yet | — |
-| `QsecIndex` | not deployed yet | — |
+| `QsecExposureProof` | `0xc0cab95842100b2459b3ab652b7572796403b149` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xc0cab95842100b2459b3ab652b7572796403b149?tab=contract) |
+| `QsecIndex` | `0x28ec110298a3268709a4fca0b726c0084884ae06` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x28ec110298a3268709a4fca0b726c0084884ae06?tab=contract) |
+
+Robinhood Chain (chain id 4663), deployed on 11 December 2026 at block 135,623,344. `QsecIndex` was created with the
+`QsecExposureProof` address as its constructor argument.
 
 `QsecExposureProof.submitProof(rawTx, pubKey)` decodes a legacy, EIP-2930, EIP-1559 or EIP-7702 transaction, rebuilds the
 digest the sender signed, recovers the signer, checks that the 64-byte key is on secp256k1 and hashes to the signer, refuses
@@ -168,14 +175,14 @@ the index, address checks, proofs and challenges are free and never need the tok
 | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | WalletConnect in the wallet dialog | 32 hex characters |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | shared rate limits and a mirror of leaf files | REST URL and token of a Redis-compatible store |
 
-2. Contracts: run the site locally and open `http://localhost:4960/deploy` (it answers only on localhost). Deploy
-   `QsecExposureProof`, then `QsecIndex` with the `QsecExposureProof` address as its only constructor argument. Put both
+2. Contracts: from `contracts/` (settings in `foundry.toml`), deploy `QsecExposureProof`, then `QsecIndex` with the
+   `QsecExposureProof` address as its only constructor argument, for example with `forge create`. Put both
    addresses, the deploy block and the two transaction hashes into `src/config/contracts.ts` and run `npm run verify-deployment`.
 3. Publisher: on a machine you control (never the web host), create a key file holding `0x` + 64 hex characters with mode
    600, fund it with a little ETH, put its address in `TEAM_PUBLISHER_ADDRESS` in `src/config/contracts.ts`, and run once a day
    `QSEC_PUBLISHER_KEY_PATH=<path> npm run publisher`. Each run writes `public/snapshots/<hash>.json`; publish that file
    with the site. Other optional publisher variables are listed at the top of `publisher/run.ts`.
-4. Check: `/` returns 200, `/api/health` returns JSON, `/deploy` returns 404 on your domain.
+4. Check: `/` returns 200 and `/api/health` returns JSON on your domain.
 
 ## Contributing
 
