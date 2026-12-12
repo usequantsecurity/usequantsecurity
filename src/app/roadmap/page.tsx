@@ -1,9 +1,12 @@
 import { partStatus } from "@/config/trust";
 import { pageMeta } from "@/lib/seo";
+import { snapshotCounts } from "@/lib/server/snapcount";
 
 export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | QuantSecurity", description: "What runs today, what is deployed but not running yet, and what is planned. Planned items are not built." });
 
-// Each line's status follows the deploy flags in src/config/contracts.ts.
+// Each line's status follows the deploy flags in src/config/contracts.ts and the snapshot count in QsecIndex.
+export const revalidate = 60;
+
 const NOW = [
   ["check", "Live address check: nonce, code, EIP-7702 delegation, ETH and 10 stock token balances, USD from Chainlink"],
   ["proof", "QsecExposureProof: on-chain public key recovery from raw signed transactions (legacy, 2930, 1559, 7702)"],
@@ -18,7 +21,8 @@ const PLANNED = [
   ["Stage 3", "A paid API for bulk queries, priced in $QSEC (Concept)."],
 ];
 
-export default function Roadmap() {
+export default async function Roadmap() {
+  const counts = await snapshotCounts();
   return (
     <div className="wrap pt-14 md:pt-20">
       <p className="eyebrow rise">Roadmap</p>
@@ -28,7 +32,7 @@ export default function Roadmap() {
           <span className="chip">today</span>
           <ul className="mt-6 grid list-none gap-5 p-0 text-[16px]">
             {NOW.map(([part, text]) => {
-              const st = partStatus(part);
+              const st = partStatus(part, counts);
               return (
                 <li key={part} className="grid gap-1.5" data-testid={`roadmap-${part}`}>
                   <span className={`chip w-fit ${st.live ? "chip-lime" : "chip-warn"}`}>{st.label}</span>

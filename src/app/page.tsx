@@ -7,8 +7,13 @@ import { IndexBoard } from "@/components/qs/IndexBoard";
 import { AddressSearch } from "@/components/qs/AddressSearch";
 import { pageMeta, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import { PUBLISHER_TRUST, partStatus } from "@/config/trust";
+import { snapshotCopy } from "@/config/snapshotcopy";
+import { snapshotCounts } from "@/lib/server/snapcount";
 
 export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
+
+// The status chips and two cards follow the snapshot count in QsecIndex; re-rendered at most once a minute.
+export const revalidate = 60;
 
 const PARTS = [
   {
@@ -20,7 +25,7 @@ const PARTS = [
   },
   {
     h: "Any address, checked live",
-    p: "Paste an address: its nonce, code and covered balances are read from Robinhood Chain now, and its leaf in the latest snapshot is recomputed in your browser against the root on chain.",
+    p: "homeCheckCard",
     href: `/address/${EXAMPLE_ADDRESS}`,
     l: "Check an address",
     part: "check",
@@ -34,15 +39,20 @@ const PARTS = [
   },
   {
     h: "Snapshots anyone can challenge",
-    p: "If a snapshot says \"no key seen\" for an address that had a proof recorded at or before the snapshot block, anyone can send that leaf and its Merkle proof to QsecIndex. The contract decides; no bond, no admin.",
+    p: "homeChallengeCard",
     href: "/docs#challenge",
     l: "How challenges work",
     part: "challenge",
   },
 ] as const;
 
-export default function Home() {
+type CopyKey = "homeCheckCard" | "homeChallengeCard";
+
+export default async function Home() {
   const deployed = proofLive() && indexLive();
+  const counts = await snapshotCounts();
+  const copy = snapshotCopy(counts);
+  const text = (p: string) => (p === "homeCheckCard" || p === "homeChallengeCard" ? copy[p as CopyKey] : p);
   return (
     <>
       <div className="border-b border-line bg-coal">
@@ -92,12 +102,12 @@ export default function Home() {
         </p>
         <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 xl:grid-cols-4" data-stagger>
           {PARTS.map((p) => {
-            const st = partStatus(p.part);
+            const st = partStatus(p.part, counts);
             return (
             <div key={p.h} className="grid content-start gap-4" data-reveal>
               <span className={`chip w-fit ${st.live ? "chip-lime" : "chip-warn"}`} data-testid={`status-${p.part}`}>{st.label}</span>
               <h3 className="h3 m-0">{p.h}</h3>
-              <p className="m-0 text-[16px] leading-relaxed text-mute">{p.p}</p>
+              <p className="m-0 text-[16px] leading-relaxed text-mute" data-testid={`part-${p.part}`}>{text(p.p)}</p>
               <Link className="ulink w-fit text-[16px]" href={p.href}>
                 {p.l}
               </Link>
@@ -125,9 +135,7 @@ export default function Home() {
         <div data-reveal>
           <p className="eyebrow">Check an address</p>
           <h2 className="h2 mt-3">See what the chain already shows about any account.</h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-mute">
-            Nonce, contract code or EIP-7702 delegation, ETH and stock token balances, the proof record and the account&apos;s leaf in the latest snapshot, with the Merkle path recomputed in your browser.
-          </p>
+          <p className="mt-5 text-[16px] leading-relaxed text-mute" data-testid="check-section">{copy.homeCheckSection}</p>
         </div>
         <div className="panel p-5 md:p-7" data-reveal>
           <AddressSearch />

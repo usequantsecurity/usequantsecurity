@@ -68,11 +68,16 @@ function errorData(e: { data?: unknown }) {
   return inner && typeof inner.data === "string" ? inner.data : null;
 }
 
-/** One JSON-RPC call with endpoint fallback. A revert is final (not retried elsewhere). */
-export async function rpcCall<T>(method: string, params: unknown[]): Promise<T> {
+/**
+ * One JSON-RPC call with endpoint fallback. A revert is final (not retried elsewhere). `direct` skips the site relay, for a call
+ * the relay would refuse by size (it answers 413/400 to bodies over its limits); the chain's own RPC endpoints take it.
+ */
+export async function rpcCall<T>(method: string, params: unknown[], opts: { direct?: boolean } = {}): Promise<T> {
   let last: unknown = null;
+  const relayIndex = ENDPOINTS.indexOf("/api/rpc");
   for (let n = 0; n < ENDPOINTS.length; n++) {
     const index = (preferred + n) % ENDPOINTS.length;
+    if (opts.direct && index === relayIndex && ENDPOINTS.length > 1) continue;
     try {
       const res = await fetch(ENDPOINTS[index], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), cache: "no-store" });
       const body = (await res.json().catch(() => null)) as RpcBody | null;
@@ -84,7 +89,7 @@ export async function rpcCall<T>(method: string, params: unknown[]): Promise<T> 
         if (final) throw err;
         throw err;
       }
-      preferred = index;
+      if (!opts.direct) preferred = index;
       return body.result as T;
     } catch (error) {
       if (error instanceof ChainError && error.final) throw error;

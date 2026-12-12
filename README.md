@@ -3,8 +3,9 @@
 A Robinhood Chain address only shows a hash of its public key until the account signs a transaction; after that anyone can
 read the full key. That is normal and harmless with today's computers, but a large quantum computer could in theory turn a
 visible key into the private key, and nobody knows when or whether that will happen. QuantSecurity measures how much ETH
-and how many official stock tokens on Robinhood Chain sit at addresses whose key is already visible. It records a daily
-Merkle snapshot of every covered account on chain, lets anyone check an address in the browser, and lets anyone prove an
+and how many official stock tokens on Robinhood Chain sit at addresses whose key is already visible. It is built to
+record a daily Merkle snapshot of every covered account in the `QsecIndex` contract (live, no snapshot published yet: daily
+snapshots start once the team publisher runs), lets anyone check an address in the browser, and lets anyone prove an
 exposure in a contract that recovers the key from a raw signed transaction inside the EVM.
 
 How much of Robinhood Chain sits behind a public key anyone can already see? QuantSecurity counts it, address by address, and anyone can prove an exposure on chain.
@@ -77,7 +78,7 @@ QSEC_FORK_URL=<robinhood chain rpc> forge test --fork-url <robinhood chain rpc> 
 Checked on 10 and 11 December 2026 with Node 25.8.2 and forge 1.5.1:
 
 - `npm run typecheck` and `npm run lint`: clean.
-- `npm test`: 42 passed, 0 failed (transaction decoding and key recovery vectors, Merkle tree, publisher snapshot, RPC relay, USD values).
+- `npm test`: 51 passed, 0 failed on 12 December 2026 (transaction decoding and key recovery vectors, Merkle tree, publisher snapshot, RPC relay and its size limits, snapshot-dependent wording, USD values).
 - `forge test`: 31 passed, 0 failed without a fork (QsecExposureProof 19, QsecIndex 8, invariants 3, QsecCodeProbe 1).
   The 4 fork tests passed against Robinhood Chain on 10 December 2026, replaying real legacy, EIP-1559 and EIP-7702 transactions.
 - `npm run build`: 27 routes.
@@ -119,7 +120,9 @@ high-s signatures, and records the key once per address with the Robinhood Chain
 transaction for an address is an extra proof event; a transaction can be used once. `checkProof` answers the same question
 as a view. `QsecIndex.publishSnapshot` records, per publisher, a Merkle root of every covered account, the keccak256 of the
 published leaf file and the totals per asset and class; `challenge` records a leaf that says "no key seen" for an account
-proven at or before the snapshot block. Neither contract has an owner, admin, pause, upgrade, fee or balance.
+proven at or before the snapshot block. Both functions are live; as long as no snapshot has been published there is no
+leaf to recompute against a root and nothing to challenge, and the site says so instead of labelling these parts as running.
+Neither contract has an owner, admin, pause, upgrade, fee or balance.
 
 ## Verify a deployment
 

@@ -2,10 +2,14 @@ import { BRAND, CHAIN } from "@/config/brand";
 import { ASSETS } from "@/config/assets";
 import { CONTRACTS, indexLive, proofLive } from "@/config/contracts";
 import { PUBLISHER_TRUST_TEXT } from "@/config/trust";
+import { snapshotCopy } from "@/config/snapshotcopy";
+import { snapshotCounts } from "@/lib/server/snapcount";
 
-export const dynamic = "force-static";
+// The status line follows the snapshot count in QsecIndex.
+export const revalidate = 60;
 
-export function GET() {
+export async function GET() {
+  const status = snapshotCopy(await snapshotCounts()).llmsStatus;
   const c = (ok: boolean, a: string) => (ok ? a : "not deployed yet");
   const body = `# ${BRAND.name}
 
@@ -18,6 +22,9 @@ Chain: ${CHAIN.name}, chain id ${CHAIN.id}.${BRAND.hasX ? `\nX: ${BRAND.x}` : ""
 - QsecExposureProof: ${c(proofLive(), CONTRACTS.proof)}. submitProof(rawTx, pubKey) records a public key recovered from a raw signed transaction (legacy, 0x01, 0x02, 0x04) once per address; checkProof is the view version.
 - QsecIndex: ${c(indexLive(), CONTRACTS.index)}. publishSnapshot records a Merkle root of every covered account, the leaf file hash and totals per asset and class; challenge records a leaf that says "no key seen" for an account proven at or before the snapshot block.
 - No owner, admin, fee or balance in either contract.
+
+## Status
+${status}
 
 ## Who publishes
 Snapshots come from the team's publisher, a server key run once a day. ${PUBLISHER_TRUST_TEXT}

@@ -2,6 +2,9 @@ import { BRAND, isAddress } from "@/config/brand";
 import { ASSETS, ETH_USD_FEED } from "@/config/assets";
 import { CONTRACTS, OVERRIDE_ADDRESS } from "@/config/contracts";
 import bytecode from "@/lib/contracts/bytecode.json";
+import { MAX_BODY, MAX_CALL_DATA } from "@/lib/relaylimits";
+
+export { MAX_BODY, MAX_CALL_DATA };
 
 /*
  * Rules for the JSON-RPC relay, kept apart from the route so they can be tested. Every request is priced in units; each network
@@ -18,10 +21,7 @@ export const MAX_CALLS = 20;
 export const MAX_GAS = 2_000_000;
 /** Gas cap for a read sent to an address the site does not know. */
 export const MAX_FOREIGN_GAS = 200_000;
-export const MAX_BODY = 90_000;
 export const BUDGET = { units: 2_000, windowSec: 600, siteUnits: 40_000 };
-/** Call data limit in hex characters: a proof call carries a whole raw transaction (most are a few hundred bytes; 24 KB allowed). */
-export const MAX_CALL_DATA = 50_000;
 
 const OVERRIDE_RUNTIME = (bytecode as { QsecExposureProof: { runtime: string } }).QsecExposureProof.runtime.toLowerCase();
 
