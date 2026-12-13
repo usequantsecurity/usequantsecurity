@@ -2,8 +2,11 @@
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
-/** Contract address of $QSEC on Robinhood Chain. "TBA" until the owner launches the token. */
-const CA: string = "TBA";
+/**
+ * Contract address of $QSEQ on Robinhood Chain. "TBA" until the owner launches the token.
+ * 13 Dec 2026: set by the owner; on chain name "Quant Security", symbol "QSEQ", 18 decimals, supply 1,000,000,000.
+ */
+const CA: string = "0x8db40d96596643b8666ac90b1ca97f24d0478172";
 
 /**
  * True once the domain serves this site. While false, a production *.vercel.app host is served as is (kept out of search
@@ -19,8 +22,8 @@ export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$
 const NAME = "QuantSecurity";
 const SHORT = "QuantSecurity";
 const SLUG = "quantsecurity";
-/** Shown upper case everywhere. The only place the ticker is written. */
-const TICKER = "QSEC";
+/** Shown upper case everywhere. The only place the ticker is written. Matches the on-chain symbol (QSEQ). */
+const TICKER = "QSEQ";
 const DOMAIN = "usequantsecurity.xyz";
 /**
  * X account of the project (without @). Empty would hide every X link, twitter:site and JSON-LD sameAs.

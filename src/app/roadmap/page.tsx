@@ -1,3 +1,4 @@
+import { BRAND } from "@/config/brand";
 import { partStatus } from "@/config/trust";
 import { pageMeta } from "@/lib/seo";
 import { snapshotCounts } from "@/lib/server/snapcount";
@@ -18,7 +19,7 @@ const PLANNED = [
   ["Stage 2", "Proofs from other chains: accept transactions signed on Ethereum and Arbitrum so a key exposed there counts here too."],
   ["Stage 2", "Address notifications: a message when a watched address shows its key for the first time."],
   ["Stage 3", "Index for third-party tokens on Robinhood Chain beyond the official stock tokens."],
-  ["Stage 3", "A paid API for bulk queries, priced in $QSEC (Concept)."],
+  ["Stage 3", `A paid API for bulk queries, priced in ${BRAND.symbol} (Concept).`],
 ];
 
 export default async function Roadmap() {

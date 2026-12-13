@@ -34,7 +34,7 @@ This repository is the working code behind https://usequantsecurity.xyz.
 - **What is planned and not built.** Proofs from transactions on Ethereum and Arbitrum, address notifications, an index of
   third-party tokens and a paid API. They are listed on `/roadmap` as planned.
 - **What nothing here claims.** That any account is protected or will be lost on any date, that a key is private when it
-  is "not seen" here (it may be visible on another chain or in a signed message), or any value for $QSEC.
+  is "not seen" here (it may be visible on another chain or in a signed message), or any value for $QSEQ.
 
 ## Layout
 
@@ -163,7 +163,9 @@ The site offers to add it when you connect.
 
 ## Token
 
-$QSEC is the QuantSecurity token on Robinhood Chain. Contract address: announced on https://usequantsecurity.xyz at launch.
+$QSEQ is the QuantSecurity token on Robinhood Chain (on-chain name "Quant Security", symbol QSEQ, 18 decimals). Contract
+address: `0x8db40d96596643b8666ac90b1ca97f24d0478172`
+([explorer](https://robinhoodchain.blockscout.com/token/0x8db40d96596643b8666ac90b1ca97f24d0478172)); usequantsecurity.xyz shows the same address.
 It has no promised value. Token features (CSV export of the historical index, a paid address watch list) are a Concept;
 the index, address checks, proofs and challenges are free and never need the token.
 

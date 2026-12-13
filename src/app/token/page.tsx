@@ -10,8 +10,8 @@ export const metadata = pageMeta({
 });
 
 const FEATURES = [
-  ["CSV export of the historical index", "Download past snapshots as CSV, paid in $QSEC."],
-  ["Address watch list", "A saved list of addresses with their status over time, paid in $QSEC."],
+  ["CSV export of the historical index", `Download past snapshots as CSV, paid in ${BRAND.symbol}.`],
+  ["Address watch list", `A saved list of addresses with their status over time, paid in ${BRAND.symbol}.`],
 ];
 
 export default function TokenPage() {
@@ -26,7 +26,7 @@ export default function TokenPage() {
       </div>
       <h1 className="display rise mt-4 max-w-[900px]">{BRAND.symbol}, the {BRAND.name} token.</h1>
       <p className="lead rise mt-6 max-w-[760px] text-mute">
-        {live ? `Live on ${CHAIN.name}.` : "Not launched yet. The address below is the only one that will be used; until it is filled in, any token claiming to be QSEC is not ours."} The index, address checks, proof checks, proof submissions and challenges are free and will stay free. Nothing on this site needs the token.
+        {live ? `Live on ${CHAIN.name}.` : `Not launched yet. The address below is the only one that will be used; until it is filled in, any token claiming to be ${BRAND.ticker} is not ours.`} The index, address checks, proof checks, proof submissions and challenges are free and will stay free. Nothing on this site needs the token.
       </p>
       <div className="mt-10 max-w-[640px]">
         <CaPill testid="token-ca" />
